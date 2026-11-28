@@ -1,4 +1,3 @@
-import hashlib
 from ragshield.proof_gate import authorize_rag_operation, canonical_input_digest
 
 class FakeVerifier:
