@@ -91,3 +91,5 @@ The retrieval API now requires a bearer credential resolved through the server-s
 ## Server-side document provenance
 
 The public API accepts document identifiers only. Document content, tenant, owner and classification are resolved from the server-controlled RAGSHIELD_DOCUMENTS_JSON catalog; clients cannot forge those fields. The public API treats all documents as untrusted. Populate this catalog only from a controlled ingestion pipeline and protect it as sensitive configuration. Replace the JSON catalog with a trusted retrieval adapter when integrating a vector database. The principal registry remains server-side and must be provisioned through protected runtime configuration.
+
+The JSON catalog is a development/reference mechanism. Never accept writes to this catalog from the public retrieval API.
