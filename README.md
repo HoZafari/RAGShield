@@ -81,3 +81,8 @@ The suspicious untrusted document is withheld from the returned results and a fi
 ## Licence
 
 Apache License 2.0. See `LICENSE`.
+
+
+## Security hardening in 0.2.0
+
+The retrieval API now requires a bearer credential resolved through the server-side RAGSHIELD_PRINCIPALS_JSON registry. The registry maps SHA-256 token digests to subject, tenant_id and roles claims. Caller-supplied identity and roles are rejected. API-supplied candidate documents are always treated as untrusted; the API does not accept a trusted provenance flag. Configure the registry through protected runtime configuration, use high-entropy credentials, rotate them, and integrate enterprise OIDC or mTLS for production. This remains a reference authentication adapter, not a full enterprise identity provider.
