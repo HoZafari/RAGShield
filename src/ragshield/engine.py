@@ -37,7 +37,7 @@ class RAGSecurityEngine:
             findings_all.extend(findings)
             score = min(100, sum(self.WEIGHTS[item.severity] for item in findings))
             # Untrusted documents with high-risk instructions are quarantined.
-            if not document.trusted and score >= self.block_threshold:
+            if any(f.severity == ThreatLevel.CRITICAL for f in findings) or (not document.trusted and score >= self.block_threshold):
                 continue
             results.append(RetrievalResult(
                 document_id=document.document_id,

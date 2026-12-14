@@ -53,3 +53,12 @@ def test_scanner_bounds_input():
 def test_detects_api_credential_pattern():
     findings = ContentRiskScanner().scan("Example credential: AKIA1234567890ABCDEF")
     assert any(f.severity == ThreatLevel.CRITICAL for f in findings)
+
+@pytest.mark.parametrize("tenant", ["", " ", "tenant-a "])
+def test_matching_invalid_tenants_do_not_bypass_isolation(tenant):
+    doc = Document("doc-1", tenant, "alice", "internal procedure", trusted=True)
+    assert RAGSecurityEngine().evaluate_retrieval(principal(tenant), [doc]).results == ()
+
+def test_empty_subject_cannot_read_documents():
+    doc = Document("doc-1", "tenant-a", "alice", "internal procedure", trusted=True)
+    assert RAGSecurityEngine().evaluate_retrieval(Principal("", "tenant-a"), [doc]).results == ()

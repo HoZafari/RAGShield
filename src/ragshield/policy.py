@@ -10,6 +10,9 @@ class RetrievalPolicy:
     """Tenant isolation and document classification enforcement."""
 
     def can_read(self, principal: Principal, document: Document) -> bool:
+        identifiers = (principal.subject, principal.tenant_id, document.tenant_id, document.document_id)
+        if any(not isinstance(value, str) or not value or value.strip() != value for value in identifiers):
+            return False
         if principal.tenant_id != document.tenant_id:
             return False
         if document.classification not in CLASSIFICATION_ORDER:
