@@ -31,8 +31,7 @@ class ContentRiskScanner:
             raise ValueError("text exceeds scanner limit")
         findings: list[SecurityFinding] = []
         for rule_id, category, severity, pattern in self.RULES:
-            for match in pattern.finditer(text):
-                # Store bounded evidence; avoid copying an entire document into telemetry.
-                start, end = max(0, match.start() - 24), min(len(text), match.end() + 24)
-                findings.append(SecurityFinding(rule_id, category, severity, text[start:end]))
+            if pattern.search(text):
+                # Never echo credential values or document fragments in findings.
+                findings.append(SecurityFinding(rule_id, category, severity, "pattern_detected"))
         return tuple(findings)
